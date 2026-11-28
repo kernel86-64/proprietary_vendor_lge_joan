@@ -8,3 +8,12 @@ LineageOS 22.2 build and the device's own H930DS firmware.
 These files belong to LG Electronics and Qualcomm. They are provided only so
 the port can be built. You can regenerate them yourself with the device
 tree's extract scripts.
+
+The legacy TrustZone userspace (`qseecomd`, QSEECom API and listener
+libraries), Fingerprint and Gatekeeper HALs under `proprietary/vendor`
+are extracted unmodified from the donor vendor image
+(`vmax-vendor/vendor.img`). They are installed by `joan-vendor.mk`;
+the service definitions and AIDL wrappers live in the device tree.
+The firmware-only `extract-firmware.sh` clears `proprietary` and regenerates
+`joan-vendor.mk`, so restore these userspace blobs and their copy rules
+when regenerating firmware.
