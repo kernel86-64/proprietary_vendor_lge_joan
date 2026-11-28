@@ -2,10 +2,9 @@
 
 Proprietary Qualcomm graphics libraries for running the LG V30 (joan) on
 Qualcomm's own driver stack instead of Mesa freedreno. They need the
-[kgsl_joan](https://codeberg.org/scada/kgsl_joan) kernel module (branch
-`joan-6.18`) and the `msm.separate_gpu_kms=1` kernel argument, so that
-drm/msm keeps the display and KGSL takes the GPU. The default ROM build
-does not use any of this.
+[kgsl_joan](https://github.com/kernel86-64/kgsl_joan) kernel module (branch
+`joan-7.3`) and the `msm.separate_gpu_kms=1` kernel argument, so that
+drm/msm keeps the display and KGSL takes the GPU. The default ROM build installs the stack through `adreno-vendor.mk`.
 
 Status: SurfaceFlinger renders through the Adreno driver and drm_hwcomposer
 scans its buffers out. Still under test; not for daily use.
@@ -20,11 +19,16 @@ scans its buffers out. Still under test; not for daily use.
 | `hw/gralloc.msm8998.so`, `libgrallocutils.so`, `libqdMetaData.so` | official LineageOS 22.2 joan vendor image |
 | `etc/vintf/manifest/joan-legacy-gralloc.xml` | this port (allocator 2.0 manifest) |
 
-The symlinks are deliberate. `libEGL_mesa.so`, `libGLESv*_mesa.so`,
+The legacy fallback symlinks are retained for reference and are not installed.
+The product selects Adreno directly through `ro.hardware.*`.
+In older manually deployed builds, the symlinks were deliberate. `libEGL_mesa.so`, `libGLESv*_mesa.so`,
 `vulkan.none.so` and `gralloc.minigbm.so` point at the Adreno and Qualcomm
 libraries, so the paths the default build already loads pick up this stack.
 
-`config/` holds what the test image changes on top of a normal build:
+`config/` records the original manual deployment. The maintained startup
+scripts, properties and ueventd rules now live in `device/lge/joan`, while
+`adreno-vendor.mk` installs the libraries and gralloc manifest.
+The original deployment used:
 
 - `joan_graphics_boot.sh`: loads `msm_kgsl.ko` and `ion_legacy.ko`, hands
   the GPU from drm/msm to KGSL and links the display-only DRM node to
