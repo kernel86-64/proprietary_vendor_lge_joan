@@ -1,0 +1,8 @@
+// Allocator 2.0 and mapper 2.1 are declared only in this installed fragment.
+// Do not also add its source XML to DEVICE_MANIFEST_FILE.
+prebuilt_etc {
+    name: "joan-legacy-gralloc.xml",
+    vendor: true,
+    src: "vendor/etc/vintf/manifest/joan-legacy-gralloc.xml",
+    sub_dir: "vintf/manifest",
+}

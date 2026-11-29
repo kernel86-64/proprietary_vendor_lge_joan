@@ -1,4 +1,6 @@
 # Adreno 540 userspace used with the joan KGSL kernel module.
+PRODUCT_PACKAGES += joan-legacy-gralloc.xml
+
 PRODUCT_COPY_FILES += \
     vendor/lge/joan/adreno/vendor/lib64/egl/eglSubDriverAndroid.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/eglSubDriverAndroid.so \
     vendor/lge/joan/adreno/vendor/lib64/egl/libEGL_adreno.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libEGL_adreno.so \
