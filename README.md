@@ -39,10 +39,12 @@ under investigation. Fingerprint hardware unavailable on contact is being
 investigated on a handset with a known intermittent flex issue; it is not proof
 of a bad blob or proof of a physical fault by itself.
 
-The local `gnss/` integration now contains the standard GNSS 2.1 HAL and its
-backend libraries from the donor, with init/VINTF and platform HIDL libraries
-selected by the device tree. This has not been built or installed, and no
-satellite fix is validated; see [gnss/README.md](gnss/README.md).
+The `gnss/` integration supplies the standard GNSS 2.1 HAL and backend
+libraries. The installed HAL registers and receives QMI LOC measurement
+indications. A missing libdataitems dependency and IPC directory were fixed
+locally and tested with temporary RAM overrides; see
+[gnss/README.md](gnss/README.md). No satellite fix was obtained indoors and
+assistance/XTRA remains incomplete.
 Camera and screen recording were confirmed in the current session after
 selecting the framework AIDL input surface for Codec2. A separate camera
 timestamp correction is source-only and still awaits runtime validation.
