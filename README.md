@@ -39,6 +39,19 @@ under investigation. Fingerprint hardware unavailable on contact is being
 investigated on a handset with a known intermittent flex issue; it is not proof
 of a bad blob or proof of a physical fault by itself.
 
+The local `gnss/` integration now contains the standard GNSS 2.1 HAL and its
+backend libraries from the donor, with init/VINTF and platform HIDL libraries
+selected by the device tree. This has not been built or installed, and no
+satellite fix is validated; see [gnss/README.md](gnss/README.md).
+Camera and screen recording were confirmed in the current session after
+selecting the framework AIDL input surface for Codec2. A separate camera
+timestamp correction is source-only and still awaits runtime validation.
+Widevine L1 is not integrated: the available donor CDM is a software L3
+implementation and no hardware OEMCrypto library has been found.
+The local [widevine/](widevine/README.md) integration now packages L3 and
+its service/dependencies; static checks pass, but runtime registration,
+provisioning and encrypted playback have not been tested.
+
 Listener readiness matters: qseecomd drops to UID system before opening devices.
 A failed listener startup once caused a correct PIN to be rejected; a daemon
 restart restored it without editing credentials. The local device startup fix

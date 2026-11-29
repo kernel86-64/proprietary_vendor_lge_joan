@@ -1,0 +1,4 @@
+aa4031641f461e8540e4469fd757e01a76eba3034a019615d5f7ea6be3913c85  proprietary/vendor/bin/hw/android.hardware.drm@1.3-service.widevine
+e49a20649c71bc3224fa53159bf81da1f7c1cf088187dd258f320791220572da  proprietary/vendor/lib64/libcrypto_shim.so
+ef6a86975f403eeea9b41501cf7d43c00834c280ae4d545161dbde934b1c9357  proprietary/vendor/lib64/libprotobuf-cpp-lite-3.9.1.so
+1add2862b4ac6c6b3e42a472c6ab3b2a0fa075539f4e718d4a07c8e787414c98  proprietary/vendor/lib64/libwvhidl.so
