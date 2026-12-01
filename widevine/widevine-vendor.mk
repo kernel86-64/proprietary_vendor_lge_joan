@@ -2,6 +2,5 @@
 
 PRODUCT_COPY_FILES += \
     vendor/lge/joan/widevine/proprietary/vendor/bin/hw/android.hardware.drm@1.3-service.widevine:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.drm@1.3-service.widevine \
-    vendor/lge/joan/widevine/proprietary/vendor/lib64/libcrypto_shim.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libcrypto_shim.so \
     vendor/lge/joan/widevine/proprietary/vendor/lib64/libprotobuf-cpp-lite-3.9.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libprotobuf-cpp-lite-3.9.1.so \
     vendor/lge/joan/widevine/proprietary/vendor/lib64/libwvhidl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libwvhidl.so
